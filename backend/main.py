@@ -1,6 +1,6 @@
 """
 Rad AI - Radiation Detection Consultant
-Production-Ready FastAPI Application
+Lightweight Production Version
 """
 
 import os
@@ -22,14 +22,6 @@ load_dotenv(env_path)
 # Import our modules
 from knowledge_base import KnowledgeBase
 from ai_engine import AIEngine
-
-# Try to import vector store (optional for production)
-try:
-    from vector_store import VectorStore
-    VECTOR_SEARCH_ENABLED = True
-except Exception as e:
-    print(f"  ⚠ Vector search disabled: {e}")
-    VECTOR_SEARCH_ENABLED = False
 
 # Initialize FastAPI
 app = FastAPI(
@@ -54,23 +46,6 @@ print("="*50 + "\n")
 
 knowledge_base_path = Path(__file__).parent.parent / "knowledge_base"
 knowledge_base = KnowledgeBase(knowledge_base_path)
-
-# Initialize vector store (optional)
-vector_store = None
-if VECTOR_SEARCH_ENABLED:
-    try:
-        vector_store_path = str(Path(__file__).parent.parent / "data" / "chroma_db")
-        vector_store = VectorStore(persist_dir=vector_store_path)
-        print("\n  Indexing knowledge base...")
-        for mat_id, mat_data in knowledge_base.materials.items():
-            vector_store.add_material(mat_id, mat_data)
-        if knowledge_base.market_data:
-            vector_store.add_market_data(knowledge_base.market_data)
-        print(f"  ✓ Indexed {vector_store.get_document_count()} chunks")
-    except Exception as e:
-        print(f"  ⚠ Vector store error: {e}")
-        vector_store = None
-
 ai_engine = AIEngine()
 
 print("\n" + "="*50)
@@ -92,19 +67,16 @@ class ChatResponse(BaseModel):
     sources: List[str] = []
     timestamp: str
 
-# API Endpoints
+# Serve frontend
+frontend_path = Path(__file__).parent.parent / "frontend"
+
 @app.get("/")
 async def root():
-    return FileResponse(Path(__file__).parent.parent / "frontend" / "index.html")
+    return FileResponse(frontend_path / "index.html")
 
 @app.get("/api")
 async def api_info():
-    return {
-        "name": "Rad AI",
-        "version": "1.0.0",
-        "status": "running",
-        "vector_search": vector_store is not None
-    }
+    return {"name": "Rad AI", "version": "1.0.0", "status": "running"}
 
 @app.get("/api/health")
 async def health_check():
@@ -114,7 +86,6 @@ async def health_check():
         "components": {
             "knowledge_base": knowledge_base.is_loaded(),
             "ai_engine": ai_engine.is_ready(),
-            "vector_store": vector_store is not None and vector_store.is_ready() if vector_store else False,
             "materials_count": len(knowledge_base.materials)
         }
     }
@@ -123,14 +94,8 @@ async def health_check():
 async def chat(request: ChatRequest):
     """Main chat endpoint"""
     try:
-        # Get context
-        if vector_store and vector_store.is_ready():
-            semantic_results = vector_store.search(request.message, n_results=5)
-            context = "\n\n".join([r['content'] for r in semantic_results])
-        else:
-            context = knowledge_base.search(request.message)
+        context = knowledge_base.search(request.message)
         
-        # Generate response
         response, sources = await ai_engine.generate_response(
             query=request.message,
             context=context,
@@ -164,8 +129,7 @@ async def get_material(material_id: str):
 async def get_market_data():
     return knowledge_base.get_market_data()
 
-# Serve static files (frontend)
-frontend_path = Path(__file__).parent.parent / "frontend"
+# Mount static files AFTER API routes
 if frontend_path.exists():
     app.mount("/", StaticFiles(directory=str(frontend_path), html=True), name="frontend")
 

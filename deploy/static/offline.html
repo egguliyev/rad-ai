@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rad AI - Offline</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 500px;
+        }
+        .logo {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #60a5fa;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        p {
+            color: #94a3b8;
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        .btn {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+        .offline-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: #991b1b;
+            border-radius: 20px;
+            font-size: 0.9em;
+            color: #fca5a5;
+            margin-bottom: 30px;
+        }
+        .info {
+            margin-top: 40px;
+            padding: 20px;
+            background: #1e293b;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+        .info h3 {
+            color: #f59e0b;
+            margin-bottom: 10px;
+        }
+        .info ul {
+            text-align: left;
+            color: #94a3b8;
+            margin-left: 20px;
+        }
+        .info li {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">☢️</div>
+        <div class="offline-badge">
+            <span>●</span> Offline
+        </div>
+        <h1>You're Offline</h1>
+        <p>Rad AI needs an internet connection to consult with the AI engine. Please check your connection and try again.</p>
+        <button class="btn" onclick="window.location.reload()">Try Again</button>
+        
+        <div class="info">
+            <h3>While you wait...</h3>
+            <ul>
+                <li>Check your Wi-Fi or mobile data connection</li>
+                <li>Make sure the backend server is running</li>
+                <li>Full offline mode coming in future updates!</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        // Auto-reload when back online
+        window.addEventListener('online', () => {
+            window.location.reload();
+        });
+    </script>
+</body>
+</html>

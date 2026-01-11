@@ -1,0 +1,54 @@
+{
+  "id": "lyso",
+  "name": "Lutetium Yttrium Orthosilicate",
+  "formula": "Lu₁.₈Y₀.₂SiO₅:Ce",
+  "category": "scintillator",
+  "properties": {
+    "density_g_cm3": 7.1,
+    "effective_Z": 65,
+    "light_yield_photons_per_MeV": 32000,
+    "decay_time_ns": 40,
+    "peak_emission_nm": 420,
+    "energy_resolution_percent_662keV": 8,
+    "hygroscopic": false,
+    "refractive_index": 1.82
+  },
+  "advantages": [
+    "Fast decay time (40 ns) - excellent for timing",
+    "High density and stopping power",
+    "Non-hygroscopic - no encapsulation needed",
+    "Good light yield",
+    "Excellent for TOF-PET applications",
+    "Radiation hard"
+  ],
+  "disadvantages": [
+    "Intrinsic Lu-176 radioactivity (~300 Bq/cm³)",
+    "Expensive (lutetium is rare earth)",
+    "Background counts in low-rate applications",
+    "Lower light yield than NaI(Tl)"
+  ],
+  "applications": [
+    "PET imaging (primary choice)",
+    "TOF-PET (Time-of-Flight)",
+    "High-energy physics calorimetry",
+    "Homeland security",
+    "Well logging"
+  ],
+  "manufacturers": [
+    {"name": "Saint-Gobain", "country": "France", "product": "PreLude 420"},
+    {"name": "Hitachi Metals", "country": "Japan", "specialty": "PET crystals"},
+    {"name": "Epic Crystal", "country": "China", "specialty": "Low-cost LYSO"},
+    {"name": "Omega Piezo", "country": "USA", "specialty": "Custom arrays"}
+  ],
+  "typical_configurations": {
+    "pet_crystal_size_mm": "3x3x20 to 4x4x22",
+    "array_formats": "8x8, 12x12, 16x16",
+    "surface_treatment": "Polished or diffuse",
+    "coupling": "SiPM or PMT readout"
+  },
+  "pet_performance": {
+    "coincidence_timing_resolution_ps": "200-400",
+    "energy_resolution_511keV_percent": "10-12",
+    "count_rate_capability": "Excellent"
+  }
+}

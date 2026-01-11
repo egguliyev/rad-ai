@@ -1,0 +1,68 @@
+{
+  "id": "baf2",
+  "name": "Barium Fluoride",
+  "formula": "BaF₂",
+  "category": "scintillator",
+  "properties": {
+    "density_g_cm3": 4.89,
+    "effective_Z": 54,
+    "hygroscopic": false,
+    "refractive_index": 1.56,
+    "radiation_hardness": "Good"
+  },
+  "emission_components": {
+    "fast_component": {
+      "decay_time_ns": 0.6,
+      "wavelength_nm": 220,
+      "light_yield_photons_per_MeV": 1400,
+      "note": "Fastest known inorganic scintillator!"
+    },
+    "slow_component": {
+      "decay_time_ns": 630,
+      "wavelength_nm": 310,
+      "light_yield_photons_per_MeV": 9500
+    }
+  },
+  "advantages": [
+    "Fastest inorganic scintillator (0.6 ns fast component)",
+    "Excellent for time-of-flight (TOF) applications",
+    "Non-hygroscopic - no encapsulation needed",
+    "Good radiation hardness",
+    "Relatively low cost",
+    "Large crystals available"
+  ],
+  "disadvantages": [
+    "Low light yield in fast component",
+    "Fast component in UV (220nm) - needs UV-sensitive PMT",
+    "Slow component can interfere at high rates",
+    "Lower stopping power than BGO or LYSO",
+    "Fast component suppressed by some impurities"
+  ],
+  "applications": [
+    "Time-of-flight PET (TOF-PET)",
+    "High-energy physics calorimetry",
+    "Fast timing measurements",
+    "Particle identification",
+    "Start/stop timing detectors",
+    "Positron lifetime spectroscopy"
+  ],
+  "manufacturers": [
+    {"name": "Saint-Gobain", "country": "France", "specialty": "Large crystals"},
+    {"name": "Hilger Crystals", "country": "UK", "specialty": "Custom sizes"},
+    {"name": "Epic Crystal", "country": "China", "specialty": "Cost-effective"}
+  ],
+  "typical_configurations": {
+    "tof_size_mm": "25x25x30 typical",
+    "readout": "UV-sensitive PMT or MCP-PMT required for fast component",
+    "coupling": "Optical grease, silicone"
+  },
+  "performance": {
+    "timing_resolution_ps": "< 100 (with fast component)",
+    "energy_resolution_662keV_percent": "10-12"
+  },
+  "comparison": {
+    "vs_LYSO": "Much faster (0.6 vs 40ns) but lower light yield",
+    "vs_plastic": "Higher density, better gamma stopping",
+    "vs_NaI": "Much faster, non-hygroscopic, but lower light yield"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "id": "plastic_scintillator",
+  "name": "Plastic Scintillators",
+  "formula": "Organic polymer + fluors",
+  "category": "scintillator",
+  "description": "Organic scintillators based on polymer matrix (typically polystyrene or PVT) with fluorescent dopants",
+  "common_types": {
+    "NE102A_EJ200": {
+      "name": "NE-102A / EJ-200 (General purpose)",
+      "base": "Polyvinyltoluene (PVT)",
+      "density_g_cm3": 1.032,
+      "light_yield_percent_anthracene": 64,
+      "light_yield_photons_per_MeV": 10000,
+      "decay_time_ns": 2.1,
+      "peak_emission_nm": 425,
+      "applications": ["General counting", "Large area detection", "Charged particles"]
+    },
+    "BC408_EJ200": {
+      "name": "BC-408 / EJ-200 (Fast timing)",
+      "density_g_cm3": 1.032,
+      "light_yield_photons_per_MeV": 10000,
+      "decay_time_ns": 2.1,
+      "peak_emission_nm": 425,
+      "applications": ["Fast timing", "TOF", "Trigger counters"]
+    },
+    "BC404_EJ204": {
+      "name": "BC-404 / EJ-204 (Ultra-fast)",
+      "density_g_cm3": 1.032,
+      "light_yield_photons_per_MeV": 10000,
+      "decay_time_ns": 1.8,
+      "peak_emission_nm": 408,
+      "applications": ["Ultra-fast timing", "High rate applications"]
+    },
+    "BC420_EJ232": {
+      "name": "BC-420 / EJ-232 (Fastest)",
+      "density_g_cm3": 1.032,
+      "light_yield_photons_per_MeV": 5500,
+      "decay_time_ns": 1.5,
+      "peak_emission_nm": 391,
+      "applications": ["Fastest timing applications", "Particle physics"]
+    },
+    "EJ299_PSD": {
+      "name": "EJ-299 / EJ-276 (PSD capable)",
+      "density_g_cm3": 1.08,
+      "light_yield_photons_per_MeV": 8600,
+      "decay_time_ns": 3.5,
+      "psd_capability": true,
+      "applications": ["Neutron/gamma discrimination", "Fast neutron detection"]
+    }
+  },
+  "properties": {
+    "effective_Z": 5.7,
+    "density_g_cm3": "1.03-1.10",
+    "hygroscopic": false,
+    "machinable": true,
+    "flexible_versions": "Available (fibers, sheets)"
+  },
+  "advantages": [
+    "Very low cost per volume",
+    "Easily machined to any shape",
+    "Very large sizes available (meters)",
+    "Fast response (1-3 ns)",
+    "Non-hygroscopic",
+    "Available as fibers for tracking",
+    "Flexible versions available",
+    "Excellent for charged particle detection",
+    "High H content for neutron moderation"
+  ],
+  "disadvantages": [
+    "Low density - poor gamma stopping",
+    "Low Z - minimal photoelectric effect",
+    "No photopeak for gamma spectroscopy",
+    "Lower light yield than inorganic scintillators",
+    "Radiation damage at high doses",
+    "Light output decreases over time",
+    "Poor energy resolution"
+  ],
+  "applications": [
+    "Large-area detectors",
+    "Muon detection",
+    "Beta counting",
+    "Charged particle detection",
+    "Trigger counters in HEP",
+    "Time-of-flight systems",
+    "Survey meters",
+    "Portal radiation monitors",
+    "Fiber tracking detectors",
+    "Fast neutron detection (with PSD)"
+  ],
+  "manufacturers": [
+    {"name": "Eljen Technology", "country": "USA", "products": "EJ-200, EJ-204, EJ-276, etc."},
+    {"name": "Saint-Gobain", "country": "France", "products": "BC-400 series"},
+    {"name": "Kuraray", "country": "Japan", "products": "Scintillating fibers"},
+    {"name": "Rexon", "country": "USA", "products": "RP series"}
+  ],
+  "forms_available": [
+    "Cast sheets and blocks",
+    "Machined pieces",
+    "Scintillating fibers (0.25-2mm diameter)",
+    "Wavelength-shifting fibers",
+    "Tiles with embedded fibers",
+    "Flexible sheets"
+  ],
+  "typical_configurations": {
+    "survey_meters": "Thin sheets (1-2 inch)",
+    "portal_monitors": "Large panels (1m x 0.3m)",
+    "fiber_trackers": "1mm diameter fibers",
+    "calorimeters": "Tiles with WLS fiber readout"
+  },
+  "fiber_scintillators": {
+    "description": "Scintillating fibers for tracking detectors",
+    "diameters_mm": [0.25, 0.5, 1.0, 2.0],
+    "cladding": "Single or double PMMA cladding",
+    "attenuation_length_m": "2-4",
+    "applications": ["Particle tracking", "Hodoscopes", "Calorimeters"]
+  }
+}

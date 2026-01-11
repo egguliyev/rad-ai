@@ -1,0 +1,56 @@
+{
+  "id": "czt",
+  "name": "Cadmium Zinc Telluride",
+  "formula": "Cd₀.₉Zn₀.₁Te",
+  "category": "semiconductor",
+  "properties": {
+    "atomic_number_effective": 50,
+    "density_g_cm3": 5.78,
+    "bandgap_eV": 1.57,
+    "pair_creation_energy_eV": 4.64,
+    "resistivity_ohm_cm": "1e10",
+    "electron_mobility_cm2_Vs": 1000,
+    "hole_mobility_cm2_Vs": 80,
+    "electron_mu_tau_cm2_V": "1e-2",
+    "hole_mu_tau_cm2_V": "1e-5",
+    "fano_factor": 0.089
+  },
+  "advantages": [
+    "Excellent stopping power for X-rays and gamma rays",
+    "Room temperature operation",
+    "High energy resolution (<6% FWHM at 60 keV)",
+    "High flux capability (>1000 Mcps/mm²)",
+    "Direct conversion - no scintillator needed"
+  ],
+  "disadvantages": [
+    "Expensive material and processing",
+    "Complex crystal growth (THM preferred)",
+    "Hole trapping requires small pixel design",
+    "Polarization at very high flux without proper engineering"
+  ],
+  "applications": [
+    "Medical CT (photon counting)",
+    "SPECT imaging",
+    "Security and baggage scanning",
+    "Nuclear spectroscopy",
+    "Astrophysics detectors",
+    "NDT - Non-destructive testing"
+  ],
+  "manufacturers": [
+    {"name": "Redlen Technologies", "country": "Canada", "specialty": "PCCT detectors"},
+    {"name": "Kromek", "country": "UK", "specialty": "Security, medical"},
+    {"name": "Imdetek", "country": "South Korea", "specialty": "Medical imaging"}
+  ],
+  "typical_design": {
+    "thickness_mm": "1.5-3",
+    "pixel_pitch_mm": "0.1-0.5",
+    "bias_voltage_V_per_mm": "300-500",
+    "operating_temperature_C": "20-25"
+  },
+  "crystal_growth": {
+    "preferred_method": "THM (Traveling Heater Method)",
+    "alternative_method": "Bridgman",
+    "growth_rate_mm_per_day": "1-3",
+    "single_crystal_yield_percent": 90
+  }
+}

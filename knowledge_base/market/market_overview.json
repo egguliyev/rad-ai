@@ -1,0 +1,50 @@
+{
+  "last_updated": "2025-Q4",
+  "global_market": {
+    "total_size_billion_usd": 28,
+    "cagr_percent": 7.5,
+    "segments": {
+      "medical_imaging": {"size_billion": 13, "share_percent": 46, "cagr": 8.5},
+      "industrial_ndt": {"size_billion": 6, "share_percent": 21, "cagr": 6.5},
+      "security": {"size_billion": 5, "share_percent": 18, "cagr": 8.0},
+      "scientific": {"size_billion": 4, "share_percent": 15, "cagr": 5.5}
+    }
+  },
+  "pcct_market": {
+    "name": "Photon Counting CT",
+    "current_size_million_usd": 600,
+    "projected_2030_billion_usd": 3,
+    "cagr_percent": 28,
+    "installed_systems_2024": 250,
+    "projected_systems_2030": 3000
+  },
+  "key_players": {
+    "czt_manufacturers": [
+      {"name": "Redlen Technologies", "country": "Canada", "market_position": "Leader", "specialty": "PCCT detectors"},
+      {"name": "Kromek", "country": "UK", "market_position": "Strong", "specialty": "Security, medical, nuclear"},
+      {"name": "Imdetek", "country": "South Korea", "market_position": "Growing", "specialty": "Medical imaging"}
+    ],
+    "cdte_manufacturers": [
+      {"name": "Acrorad", "country": "Japan", "specialty": "CdTe wafers and detectors"},
+      {"name": "AJAT", "country": "Finland", "specialty": "Medical imaging detectors"}
+    ],
+    "pcct_system_vendors": [
+      {"name": "Siemens Healthineers", "product": "NAEOTOM Alpha", "detector": "CZT", "status": "FDA cleared 2021"},
+      {"name": "Philips", "product": "Spectral CT 7500", "detector": "CZT", "status": "FDA cleared 2023"},
+      {"name": "GE Healthcare", "product": "Photonova Spectra", "detector": "Silicon edge-on", "status": "FDA submission 2025"},
+      {"name": "Canon Medical", "product": "In development", "detector": "CZT", "status": "R&D phase"}
+    ],
+    "scintillator_suppliers": [
+      {"name": "Saint-Gobain", "country": "France", "products": "NaI, CsI, LYSO, BGO"},
+      {"name": "Hamamatsu", "country": "Japan", "products": "CsI arrays, PMTs, SiPMs"},
+      {"name": "Hilger Crystals", "country": "UK", "products": "NaI, CsI crystals"}
+    ]
+  },
+  "trends": [
+    "Rapid adoption of photon counting CT in hospitals",
+    "Shift from indirect to direct conversion detectors",
+    "Increasing use of AI for image reconstruction",
+    "Growing demand for portable/handheld detectors",
+    "Rising interest in spectral imaging capabilities"
+  ]
+}

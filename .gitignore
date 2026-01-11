@@ -1,0 +1,12 @@
+.env
+venv/
+__pycache__/
+*.pyc
+*.pyo
+data/chroma_db/
+.DS_Store
+*.log
+.idea/
+.vscode/
+node_modules/
+*.sqlite3

@@ -1,0 +1,45 @@
+{
+  "id": "gaas",
+  "name": "Gallium Arsenide",
+  "formula": "GaAs",
+  "category": "semiconductor",
+  "properties": {
+    "atomic_number_effective": 32,
+    "density_g_cm3": 5.32,
+    "bandgap_eV": 1.42,
+    "pair_creation_energy_eV": 4.2,
+    "resistivity_ohm_cm": "1e8",
+    "electron_mobility_cm2_Vs": 8500,
+    "hole_mobility_cm2_Vs": 400,
+    "electron_mu_tau_cm2_V": "1e-5",
+    "hole_mu_tau_cm2_V": "1e-6",
+    "fano_factor": 0.10
+  },
+  "advantages": [
+    "Very high electron mobility",
+    "Moderate stopping power",
+    "Mature III-V semiconductor technology"
+  ],
+  "disadvantages": [
+    "Severe hole trapping (EL2 deep level defects)",
+    "Poor mu-tau products",
+    "Polarization prone",
+    "Requires Cr compensation"
+  ],
+  "applications": [
+    "Low flux X-ray imaging",
+    "Research applications",
+    "Fast timing detectors"
+  ],
+  "manufacturers": [
+    {"name": "Various III-V foundries", "country": "Global", "specialty": "Wafer production"}
+  ],
+  "typical_design": {
+    "thickness_mm": "0.5-1",
+    "pixel_pitch_mm": "0.1-0.5"
+  },
+  "crystal_growth": {
+    "preferred_method": "Czochralski",
+    "alternative_method": "VGF (Vertical Gradient Freeze)"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "id": "crystal_growth",
+  "name": "Crystal Growth Methods",
+  "category": "process",
+  "methods": {
+    "THM": {
+      "name": "Traveling Heater Method",
+      "full_name": "Traveling Heater Method (THM)",
+      "description": "Solvent zone moves through feed material, producing high-purity single crystals",
+      "best_for": ["CZT", "CdTe"],
+      "advantages": [
+        "Lower growth temperature than Bridgman",
+        "Reduced thermal stress",
+        "Better compositional uniformity for CZT",
+        "High-resistivity material",
+        "Good for detector-grade crystals"
+      ],
+      "disadvantages": [
+        "Slow growth rate (1-3 mm/day)",
+        "Complex equipment",
+        "Te-rich solvent inclusions possible",
+        "Limited crystal diameter"
+      ],
+      "parameters": {
+        "growth_rate_mm_per_day": "1-3",
+        "temperature_C": "700-900",
+        "solvent": "Te-rich solution",
+        "atmosphere": "Inert or vacuum"
+      },
+      "suppliers": ["Redlen", "Kromek", "Imdetek"]
+    },
+    "Bridgman": {
+      "name": "Bridgman-Stockbarger",
+      "full_name": "Vertical Bridgman-Stockbarger Method",
+      "description": "Melt solidifies directionally as ampoule moves through temperature gradient",
+      "best_for": ["CdTe", "CZT", "TlBr", "GaAs"],
+      "advantages": [
+        "Faster than THM",
+        "Larger crystal sizes possible",
+        "Well-established technique",
+        "Good for many II-VI compounds"
+      ],
+      "disadvantages": [
+        "Higher thermal stress",
+        "Zn segregation in CZT",
+        "More defects than THM",
+        "Stoichiometry control challenging"
+      ],
+      "parameters": {
+        "growth_rate_mm_per_day": "5-20",
+        "temperature_C": "1050-1100 (for CdTe)",
+        "atmosphere": "Inert, high pressure possible"
+      },
+      "suppliers": ["Acrorad", "various"]
+    },
+    "Czochralski": {
+      "name": "Czochralski (CZ)",
+      "full_name": "Czochralski Crystal Pulling",
+      "description": "Crystal pulled from melt using seed crystal",
+      "best_for": ["Silicon", "GaAs", "Germanium"],
+      "advantages": [
+        "Very large crystals (300mm+ for Si)",
+        "High throughput",
+        "Excellent uniformity",
+        "Industry standard for semiconductors"
+      ],
+      "disadvantages": [
+        "Not suitable for high vapor pressure materials",
+        "Cannot grow II-VI compounds",
+        "Oxygen incorporation in silicon",
+        "Expensive equipment"
+      ],
+      "parameters": {
+        "pull_rate_mm_per_hour": "30-120",
+        "rotation_rpm": "10-30",
+        "temperature_C": "1420 (silicon)"
+      },
+      "suppliers": ["All major Si wafer fabs"]
+    },
+    "FloatZone": {
+      "name": "Float Zone (FZ)",
+      "full_name": "Float Zone Refining",
+      "description": "RF heating creates molten zone that passes through rod",
+      "best_for": ["High-purity silicon", "Germanium"],
+      "advantages": [
+        "No crucible contamination",
+        "Very high purity",
+        "Low oxygen content",
+        "Excellent for power devices"
+      ],
+      "disadvantages": [
+        "Limited diameter (<200mm)",
+        "Lower throughput",
+        "More expensive than CZ"
+      ],
+      "parameters": {
+        "zone_speed_mm_per_min": "2-5",
+        "atmosphere": "Inert gas or vacuum"
+      }
+    },
+    "PVT": {
+      "name": "Physical Vapor Transport",
+      "full_name": "Physical Vapor Transport (PVT)",
+      "description": "Material sublimes and recrystallizes on seed",
+      "best_for": ["HgI2", "SiC", "AlN"],
+      "advantages": [
+        "Lower temperature than melt growth",
+        "Good for materials that decompose before melting",
+        "Can produce high-purity crystals"
+      ],
+      "disadvantages": [
+        "Very slow",
+        "Difficult to control",
+        "Limited sizes",
+        "Complex parameter optimization"
+      ]
+    }
+  },
+  "selection_guide": {
+    "for_CZT_detectors": "THM preferred for best detector performance",
+    "for_CdTe": "THM or Bridgman depending on application",
+    "for_silicon": "Czochralski for standard, Float Zone for high-purity",
+    "for_scintillators": "Bridgman-Stockbarger typically used"
+  }
+}

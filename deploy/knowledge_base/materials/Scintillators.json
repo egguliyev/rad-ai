@@ -1,0 +1,61 @@
+{
+  "id": "scintillators",
+  "name": "Scintillator Materials",
+  "category": "scintillator",
+  "materials": {
+    "CsI_Tl": {
+      "name": "Cesium Iodide (Thallium doped)",
+      "formula": "CsI(Tl)",
+      "density_g_cm3": 4.51,
+      "light_yield_photons_per_MeV": 54000,
+      "decay_time_ns": 1000,
+      "peak_emission_nm": 550,
+      "hygroscopic": "slightly",
+      "applications": ["Flat panel X-ray", "Dental imaging", "Mammography"],
+      "advantages": ["High light yield", "Columnar structure possible", "Good for photodiode readout"],
+      "disadvantages": ["Slow decay time", "Afterglow"]
+    },
+    "NaI_Tl": {
+      "name": "Sodium Iodide (Thallium doped)",
+      "formula": "NaI(Tl)",
+      "density_g_cm3": 3.67,
+      "light_yield_photons_per_MeV": 38000,
+      "decay_time_ns": 250,
+      "peak_emission_nm": 415,
+      "hygroscopic": "very",
+      "applications": ["Gamma spectroscopy", "SPECT", "Portal monitors", "Well logging"],
+      "advantages": ["High light yield", "Good energy resolution", "Low cost"],
+      "disadvantages": ["Hygroscopic - needs hermetic sealing", "Relatively slow"]
+    },
+    "LYSO": {
+      "name": "Lutetium Yttrium Orthosilicate",
+      "formula": "Lu₂SiO₅:Ce",
+      "density_g_cm3": 7.1,
+      "light_yield_photons_per_MeV": 32000,
+      "decay_time_ns": 40,
+      "peak_emission_nm": 420,
+      "hygroscopic": "no",
+      "applications": ["PET imaging", "TOF-PET", "High-rate applications"],
+      "advantages": ["Fast decay", "High density", "Non-hygroscopic"],
+      "disadvantages": ["Intrinsic Lu-176 radioactivity", "Expensive"]
+    },
+    "BGO": {
+      "name": "Bismuth Germanate",
+      "formula": "Bi₄Ge₃O₁₂",
+      "density_g_cm3": 7.13,
+      "light_yield_photons_per_MeV": 8000,
+      "decay_time_ns": 300,
+      "peak_emission_nm": 480,
+      "hygroscopic": "no",
+      "applications": ["PET (older systems)", "Calorimetry", "Gamma detection"],
+      "advantages": ["Very high density", "Non-hygroscopic", "Low cost"],
+      "disadvantages": ["Low light yield", "Slow decay"]
+    }
+  },
+  "selection_guide": {
+    "best_for_PET": "LYSO",
+    "best_for_SPECT": "NaI(Tl)",
+    "best_for_xray_panels": "CsI(Tl)",
+    "best_for_cost": "NaI(Tl) or BGO"
+  }
+}

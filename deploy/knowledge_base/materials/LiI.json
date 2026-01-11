@@ -1,0 +1,67 @@
+{
+  "id": "lii",
+  "name": "Lithium Iodide (Europium doped)",
+  "formula": "LiI(Eu)",
+  "category": "scintillator",
+  "properties": {
+    "density_g_cm3": 4.08,
+    "effective_Z": 51,
+    "light_yield_photons_per_MeV": 11000,
+    "decay_time_ns": 1400,
+    "peak_emission_nm": 470,
+    "hygroscopic": true,
+    "refractive_index": 1.96
+  },
+  "neutron_detection": {
+    "reaction": "⁶Li(n,α)³H",
+    "Q_value_MeV": 4.78,
+    "Li6_abundance_natural_percent": 7.5,
+    "Li6_cross_section_thermal_barns": 940,
+    "enrichment_available": "Up to 95% Li-6 enriched",
+    "gamma_discrimination": "Excellent - different pulse height"
+  },
+  "advantages": [
+    "Excellent thermal neutron detection efficiency",
+    "Good gamma-ray discrimination",
+    "High light yield for neutron events",
+    "Li-6 enrichment increases sensitivity",
+    "Well-established technology",
+    "Good pulse height resolution"
+  ],
+  "disadvantages": [
+    "Highly hygroscopic - requires hermetic sealing",
+    "Slow decay time (1.4 µs)",
+    "Fragile crystal",
+    "Expensive when Li-6 enriched",
+    "Limited to thermal/slow neutrons without moderator"
+  ],
+  "applications": [
+    "Thermal neutron detection",
+    "Nuclear safeguards and monitoring",
+    "Neutron spectroscopy",
+    "Well logging (oil/gas exploration)",
+    "Portal monitors (SNM detection)",
+    "Research reactors",
+    "Homeland security"
+  ],
+  "manufacturers": [
+    {"name": "Saint-Gobain", "country": "France", "specialty": "Enriched LiI"},
+    {"name": "Hilger Crystals", "country": "UK", "specialty": "Custom sizes"},
+    {"name": "Scionix", "country": "Netherlands", "specialty": "Complete assemblies"}
+  ],
+  "typical_configurations": {
+    "standard_sizes_mm": "10x10, 25x25, 50x50",
+    "enrichment": "Natural (7.5% Li-6) or enriched (95% Li-6)",
+    "housing": "Hermetically sealed aluminum or stainless steel"
+  },
+  "alternatives": {
+    "He3_tubes": "Higher efficiency but He-3 shortage",
+    "Li6_glass": "Lower light yield but rugged",
+    "BF3": "Lower efficiency, toxic gas",
+    "Li6ZnS": "For alpha detection from Li-6 reaction"
+  },
+  "comparison": {
+    "vs_He3": "Lower efficiency but no He-3 shortage issues",
+    "vs_BF3": "Solid state, easier to handle, better resolution"
+  }
+}

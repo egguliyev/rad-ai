@@ -1,0 +1,59 @@
+{
+  "id": "hgi2",
+  "name": "Mercuric Iodide",
+  "formula": "HgI₂",
+  "category": "semiconductor",
+  "properties": {
+    "atomic_number_effective": 62,
+    "density_g_cm3": 6.4,
+    "bandgap_eV": 2.13,
+    "pair_creation_energy_eV": 4.2,
+    "resistivity_ohm_cm": "1e13",
+    "electron_mobility_cm2_Vs": 100,
+    "hole_mobility_cm2_Vs": 4,
+    "electron_mu_tau_cm2_V": "1e-4",
+    "hole_mu_tau_cm2_V": "1e-6",
+    "fano_factor": 0.11
+  },
+  "advantages": [
+    "Highest atomic number among common semiconductors (Z=80,53)",
+    "Excellent X-ray stopping power",
+    "Very high resistivity - low leakage current",
+    "Wide bandgap allows room temperature operation",
+    "Good energy resolution potential"
+  ],
+  "disadvantages": [
+    "Very soft and fragile material",
+    "Poor hole transport (severe trapping)",
+    "Polarization effects under bias",
+    "Toxic material - requires careful handling",
+    "Limited commercial availability",
+    "Difficult to make electrical contacts"
+  ],
+  "applications": [
+    "Gamma-ray spectroscopy",
+    "X-ray imaging (research)",
+    "Nuclear medicine (limited)",
+    "Space-based detectors"
+  ],
+  "manufacturers": [
+    {"name": "Constellation Technology", "country": "USA", "specialty": "HgI2 crystals"},
+    {"name": "Various research labs", "country": "Global", "specialty": "R&D"}
+  ],
+  "typical_design": {
+    "thickness_mm": "1-3",
+    "pixel_pitch_mm": "0.5-2",
+    "bias_voltage_V_per_mm": "100-200",
+    "operating_temperature_C": "20-25"
+  },
+  "crystal_growth": {
+    "preferred_method": "Physical Vapor Transport (PVT)",
+    "alternative_method": "Solution growth",
+    "growth_challenges": "Soft material, easy to damage"
+  },
+  "safety": {
+    "toxicity": "High - mercury compound",
+    "handling": "Requires proper PPE and ventilation",
+    "disposal": "Hazardous waste protocols required"
+  }
+}

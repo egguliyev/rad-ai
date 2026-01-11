@@ -1,0 +1,78 @@
+{
+  "id": "pbi2",
+  "name": "Lead Iodide",
+  "formula": "PbI₂",
+  "category": "semiconductor",
+  "properties": {
+    "atomic_numbers": "Pb=82, I=53",
+    "effective_Z": 68,
+    "density_g_cm3": 6.2,
+    "bandgap_eV": 2.55,
+    "pair_creation_energy_eV": 4.9,
+    "resistivity_ohm_cm": "1e12",
+    "electron_mobility_cm2_Vs": 8,
+    "hole_mobility_cm2_Vs": 2,
+    "electron_mu_tau_cm2_V": "8e-6",
+    "hole_mu_tau_cm2_V": "1e-6",
+    "dielectric_constant": 20
+  },
+  "advantages": [
+    "Very high atomic numbers (Pb=82, I=53)",
+    "Excellent X-ray and gamma stopping power",
+    "Wide bandgap - low dark current at room temperature",
+    "High resistivity material",
+    "Lower cost than CZT",
+    "Can be grown from solution or melt",
+    "Good energy resolution demonstrated (1.8 keV at 60 keV)"
+  ],
+  "disadvantages": [
+    "Very poor charge transport (low mobility)",
+    "Severe hole trapping",
+    "Polarization effects",
+    "Soft layered crystal structure",
+    "Limited commercial availability",
+    "Stoichiometry difficult to control",
+    "Slow signal collection"
+  ],
+  "applications": [
+    "X-ray detection",
+    "Gamma-ray spectroscopy (low rate)",
+    "Medical imaging research",
+    "Dosimetry",
+    "Nuclear physics research"
+  ],
+  "manufacturers": [
+    {"name": "Research institutions", "country": "Global", "specialty": "R&D crystals"},
+    {"name": "Limited commercial sources", "specialty": "Small crystals"}
+  ],
+  "typical_design": {
+    "thickness_mm": "0.5-2",
+    "geometry": "Planar or pixelated",
+    "bias_voltage_V_per_mm": "100-500",
+    "operating_temperature_C": "Room temperature"
+  },
+  "crystal_growth": {
+    "methods": [
+      "Bridgman-Stockbarger",
+      "Solution growth",
+      "Physical vapor transport",
+      "Zone refining for purification"
+    ],
+    "challenges": "Layered structure leads to easy cleavage"
+  },
+  "comparison": {
+    "vs_CZT": {
+      "advantages": "Higher Z, potentially lower cost",
+      "disadvantages": "Much worse charge transport, less developed"
+    },
+    "vs_HgI2": {
+      "advantages": "More stable, less toxic",
+      "disadvantages": "Lower mu-tau product"
+    }
+  },
+  "research_status": {
+    "technology_readiness": "TRL 3-4 (Research/Lab demonstration)",
+    "active_research": true,
+    "key_challenge": "Improving charge transport properties"
+  }
+}

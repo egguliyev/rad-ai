@@ -1,0 +1,48 @@
+{
+  "id": "cdte",
+  "name": "Cadmium Telluride",
+  "formula": "CdTe",
+  "category": "semiconductor",
+  "properties": {
+    "atomic_number_effective": 50,
+    "density_g_cm3": 5.85,
+    "bandgap_eV": 1.44,
+    "pair_creation_energy_eV": 4.43,
+    "resistivity_ohm_cm": "1e9",
+    "electron_mobility_cm2_Vs": 1100,
+    "hole_mobility_cm2_Vs": 100,
+    "electron_mu_tau_cm2_V": "1e-3",
+    "hole_mu_tau_cm2_V": "1e-4",
+    "fano_factor": 0.089
+  },
+  "advantages": [
+    "Good stopping power",
+    "Easier to grow than CZT (binary compound)",
+    "Lower cost than CZT",
+    "Better hole transport than CZT"
+  ],
+  "disadvantages": [
+    "Lower resistivity than CZT (more leakage current)",
+    "More prone to polarization effects",
+    "Narrower bandgap limits high-temperature operation"
+  ],
+  "applications": [
+    "Medical imaging",
+    "Industrial NDT",
+    "Nuclear spectroscopy",
+    "Solar cells"
+  ],
+  "manufacturers": [
+    {"name": "Acrorad", "country": "Japan", "specialty": "CdTe detectors"},
+    {"name": "AJAT", "country": "Finland", "specialty": "Medical imaging"}
+  ],
+  "typical_design": {
+    "thickness_mm": "1-2",
+    "pixel_pitch_mm": "0.1-0.5",
+    "bias_voltage_V_per_mm": "200-400"
+  },
+  "crystal_growth": {
+    "preferred_method": "THM",
+    "alternative_method": "Bridgman"
+  }
+}

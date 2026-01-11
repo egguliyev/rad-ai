@@ -1,0 +1,65 @@
+{
+  "id": "nai",
+  "name": "Sodium Iodide",
+  "formula": "NaI(Tl)",
+  "category": "scintillator",
+  "properties": {
+    "density_g_cm3": 3.67,
+    "effective_Z": 51,
+    "light_yield_photons_per_MeV": 38000,
+    "decay_time_ns": 250,
+    "peak_emission_nm": 415,
+    "energy_resolution_percent_662keV": 6.5,
+    "hygroscopic": true,
+    "refractive_index": 1.85
+  },
+  "advantages": [
+    "Gold standard for gamma spectroscopy",
+    "Excellent energy resolution for scintillator",
+    "High light yield",
+    "Well-matched to PMT response (415nm)",
+    "Low cost per volume",
+    "Available in very large sizes",
+    "Decades of proven performance"
+  ],
+  "disadvantages": [
+    "Highly hygroscopic - requires hermetic sealing",
+    "Relatively slow (250ns)",
+    "Fragile - sensitive to thermal shock",
+    "Cannot be machined easily",
+    "Lower density than newer scintillators"
+  ],
+  "applications": [
+    "Gamma-ray spectroscopy (primary)",
+    "SPECT imaging",
+    "Portal radiation monitors",
+    "Well logging (oil/gas)",
+    "Environmental monitoring",
+    "Whole body counting",
+    "Gamma cameras"
+  ],
+  "manufacturers": [
+    {"name": "Saint-Gobain", "country": "France", "specialty": "Large crystals, arrays"},
+    {"name": "Hamamatsu", "country": "Japan", "specialty": "Integrated assemblies"},
+    {"name": "Hilger Crystals", "country": "UK", "specialty": "Custom sizes"},
+    {"name": "Scionix", "country": "Netherlands", "specialty": "Complete detectors"},
+    {"name": "Bicron/Saint-Gobain", "country": "USA", "specialty": "Medical, industrial"}
+  ],
+  "typical_configurations": {
+    "spect_crystal_mm": "9.5mm thick, up to 600mm diameter",
+    "spectroscopy_sizes": "2x2 inch, 3x3 inch standard",
+    "well_counters": "3x3 inch with well",
+    "portal_monitors": "Large area panels"
+  },
+  "spect_performance": {
+    "intrinsic_resolution_mm": "3-4",
+    "energy_resolution_140keV_percent": "9-10",
+    "count_rate_max_cps": "200000-500000"
+  },
+  "handling": {
+    "storage": "Must remain sealed",
+    "temperature_range_C": "-20 to 50",
+    "thermal_shock": "Avoid rapid temperature changes",
+    "humidity": "Keep sealed - will degrade if exposed"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "tlbr",
+  "name": "Thallium Bromide",
+  "formula": "TlBr",
+  "category": "semiconductor",
+  "properties": {
+    "atomic_number_effective": 58,
+    "density_g_cm3": 7.56,
+    "bandgap_eV": 2.68,
+    "pair_creation_energy_eV": 6.5,
+    "resistivity_ohm_cm": "1e12",
+    "electron_mobility_cm2_Vs": 30,
+    "hole_mobility_cm2_Vs": 4,
+    "electron_mu_tau_cm2_V": "1e-4",
+    "hole_mu_tau_cm2_V": "1e-6",
+    "fano_factor": 0.13
+  },
+  "advantages": [
+    "Very high atomic numbers (Tl=81, Br=35)",
+    "Excellent gamma-ray detection efficiency",
+    "Wide bandgap - very low leakage",
+    "High density for compact detectors",
+    "Simple binary compound"
+  ],
+  "disadvantages": [
+    "Ionic polarization under DC bias",
+    "Requires pulsed or AC biasing techniques",
+    "Poor charge transport properties",
+    "Highly toxic (thallium)",
+    "Limited commercial development",
+    "Soft material"
+  ],
+  "applications": [
+    "Gamma-ray spectroscopy",
+    "Homeland security (isotope identification)",
+    "Medical imaging research",
+    "Industrial radiography"
+  ],
+  "manufacturers": [
+    {"name": "RMD (Radiation Monitoring Devices)", "country": "USA", "specialty": "TlBr detectors"},
+    {"name": "Research institutions", "country": "Global", "specialty": "R&D"}
+  ],
+  "typical_design": {
+    "thickness_mm": "2-10",
+    "pixel_pitch_mm": "1-5",
+    "bias_voltage_V_per_mm": "50-200",
+    "bias_method": "Pulsed or AC bias preferred"
+  },
+  "crystal_growth": {
+    "preferred_method": "Bridgman-Stockbarger",
+    "alternative_method": "Traveling Molten Zone (TMZ)",
+    "purification": "Zone refining essential"
+  },
+  "safety": {
+    "toxicity": "Extremely high - thallium is highly toxic",
+    "handling": "Strict safety protocols required",
+    "disposal": "Hazardous waste - special disposal required"
+  }
+}

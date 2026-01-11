@@ -1,0 +1,111 @@
+{
+  "id": "gso_yap",
+  "name": "Fast Oxide Scintillators (GSO, YAP, YAG)",
+  "category": "scintillator",
+  "description": "Cerium-activated oxide scintillators for fast timing applications",
+  "materials": {
+    "GSO": {
+      "name": "Gadolinium Orthosilicate",
+      "formula": "Gd₂SiO₅:Ce (GSO:Ce)",
+      "density_g_cm3": 6.71,
+      "effective_Z": 59,
+      "light_yield_photons_per_MeV": 9000,
+      "decay_time_ns": 56,
+      "peak_emission_nm": 440,
+      "hygroscopic": false,
+      "refractive_index": 1.85,
+      "advantages": [
+        "High density and stopping power",
+        "Fast decay time",
+        "Non-hygroscopic",
+        "Good mechanical properties"
+      ],
+      "disadvantages": [
+        "Lower light yield than LYSO",
+        "Contains Gd (high neutron capture)",
+        "More expensive than NaI"
+      ],
+      "applications": [
+        "PET imaging",
+        "High-energy physics",
+        "Oil well logging"
+      ]
+    },
+    "YAP": {
+      "name": "Yttrium Aluminum Perovskite",
+      "formula": "YAlO₃:Ce (YAP:Ce)",
+      "density_g_cm3": 5.37,
+      "effective_Z": 36,
+      "light_yield_photons_per_MeV": 18000,
+      "decay_time_ns": 27,
+      "peak_emission_nm": 370,
+      "hygroscopic": false,
+      "refractive_index": 1.95,
+      "advantages": [
+        "Fast decay (27 ns)",
+        "Good light yield",
+        "Non-hygroscopic",
+        "Rugged material",
+        "No intrinsic radioactivity"
+      ],
+      "disadvantages": [
+        "Lower density than LYSO/GSO",
+        "Lower Z - less stopping power",
+        "UV emission (370nm)"
+      ],
+      "applications": [
+        "Medical imaging",
+        "Synchrotron beam monitors",
+        "Electron microscopy",
+        "Alpha/beta detection"
+      ]
+    },
+    "YAG": {
+      "name": "Yttrium Aluminum Garnet",
+      "formula": "Y₃Al₅O₁₂:Ce (YAG:Ce)",
+      "density_g_cm3": 4.56,
+      "effective_Z": 32,
+      "light_yield_photons_per_MeV": 17000,
+      "decay_time_ns": 88,
+      "peak_emission_nm": 550,
+      "hygroscopic": false,
+      "refractive_index": 1.82,
+      "advantages": [
+        "Good light yield",
+        "Green emission matches photodiodes well",
+        "Extremely rugged",
+        "Available in large sizes",
+        "Low cost (used in LEDs)"
+      ],
+      "disadvantages": [
+        "Lower density",
+        "Slower than YAP or LYSO"
+      ],
+      "applications": [
+        "Electron microscopy screens",
+        "Alpha spectroscopy",
+        "General scintillation",
+        "Beam position monitors"
+      ]
+    }
+  },
+  "manufacturers": [
+    {"name": "Saint-Gobain", "country": "France", "products": "All types"},
+    {"name": "Hitachi Metals", "country": "Japan", "products": "GSO for PET"},
+    {"name": "Crytur", "country": "Czech Republic", "products": "YAP, YAG"},
+    {"name": "Epic Crystal", "country": "China", "products": "All types"}
+  ],
+  "comparison_table": {
+    "headers": ["Property", "GSO", "YAP", "YAG", "LYSO"],
+    "density_g_cm3": [6.71, 5.37, 4.56, 7.1],
+    "light_yield_photons_MeV": [9000, 18000, 17000, 32000],
+    "decay_time_ns": [56, 27, 88, 40],
+    "emission_nm": [440, 370, 550, 420]
+  },
+  "selection_guide": {
+    "for_PET": "LYSO > GSO > YAP (density matters most)",
+    "for_fast_timing": "YAP (27ns) best among oxides",
+    "for_low_cost": "YAG (commodity material)",
+    "for_ruggedness": "All oxides are excellent"
+  }
+}

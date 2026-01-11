@@ -1,0 +1,52 @@
+{
+  "id": "silicon",
+  "name": "Silicon",
+  "formula": "Si",
+  "category": "semiconductor",
+  "properties": {
+    "atomic_number_effective": 14,
+    "density_g_cm3": 2.33,
+    "bandgap_eV": 1.12,
+    "pair_creation_energy_eV": 3.62,
+    "resistivity_ohm_cm": "1e4",
+    "electron_mobility_cm2_Vs": 1450,
+    "hole_mobility_cm2_Vs": 450,
+    "electron_mu_tau_cm2_V": "~1",
+    "hole_mu_tau_cm2_V": "~1",
+    "fano_factor": 0.115
+  },
+  "advantages": [
+    "Extremely mature technology (60+ years)",
+    "Excellent charge transport (both electrons and holes)",
+    "Very uniform material quality",
+    "Low cost",
+    "Large wafer sizes available (300mm)"
+  ],
+  "disadvantages": [
+    "Low stopping power (Z=14)",
+    "Requires 50mm thickness for CT energies",
+    "Compton scatter dominates above 60 keV",
+    "Edge-on geometry complex to manufacture"
+  ],
+  "applications": [
+    "Low-energy X-ray detection (<30 keV)",
+    "Mammography",
+    "Particle physics",
+    "Synchrotron beamlines",
+    "Photon counting CT (edge-on geometry)"
+  ],
+  "manufacturers": [
+    {"name": "Hamamatsu", "country": "Japan", "specialty": "Photodetectors"},
+    {"name": "ON Semiconductor", "country": "USA", "specialty": "Sensors"},
+    {"name": "DECTRIS", "country": "Switzerland", "specialty": "X-ray detectors"}
+  ],
+  "typical_design": {
+    "thickness_mm_face_on": "0.3-0.5",
+    "thickness_mm_edge_on": "30-50",
+    "pixel_pitch_mm": "0.05-0.2"
+  },
+  "crystal_growth": {
+    "preferred_method": "Czochralski",
+    "alternative_method": "Float-zone"
+  }
+}

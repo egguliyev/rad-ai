@@ -1,0 +1,73 @@
+{
+  "id": "csi",
+  "name": "Cesium Iodide",
+  "formula": "CsI(Tl) or CsI(Na)",
+  "category": "scintillator",
+  "variants": {
+    "CsI_Tl": {
+      "name": "CsI(Tl) - Thallium doped",
+      "light_yield_photons_per_MeV": 54000,
+      "decay_time_ns": 1000,
+      "peak_emission_nm": 550,
+      "best_for": "Photodiode readout, flat panel X-ray"
+    },
+    "CsI_Na": {
+      "name": "CsI(Na) - Sodium doped", 
+      "light_yield_photons_per_MeV": 41000,
+      "decay_time_ns": 630,
+      "peak_emission_nm": 420,
+      "best_for": "PMT readout, gamma spectroscopy"
+    },
+    "CsI_pure": {
+      "name": "CsI (undoped)",
+      "light_yield_photons_per_MeV": 2000,
+      "decay_time_ns": 16,
+      "peak_emission_nm": 315,
+      "best_for": "Fast timing applications"
+    }
+  },
+  "properties": {
+    "density_g_cm3": 4.51,
+    "effective_Z": 54,
+    "hygroscopic": "Slightly (CsI-Tl), More (CsI-Na)",
+    "refractive_index": 1.79,
+    "radiation_hardness": "Good"
+  },
+  "advantages": [
+    "Highest light yield among common scintillators",
+    "Can be grown in columnar microstructure",
+    "Excellent for flat-panel X-ray detectors",
+    "Good match to silicon photodiodes (550nm)",
+    "Less hygroscopic than NaI",
+    "Mechanically robust"
+  ],
+  "disadvantages": [
+    "Slow decay time (limits count rate)",
+    "Afterglow can affect imaging",
+    "Still somewhat hygroscopic",
+    "Lower gamma efficiency than NaI due to lower density"
+  ],
+  "applications": [
+    "Flat panel X-ray imaging (dental, medical, industrial)",
+    "Mammography screens",
+    "Security X-ray systems",
+    "Gamma cameras",
+    "High-energy physics"
+  ],
+  "manufacturers": [
+    {"name": "Hamamatsu", "country": "Japan", "specialty": "Columnar CsI screens"},
+    {"name": "Saint-Gobain", "country": "France", "specialty": "Bulk crystals"},
+    {"name": "Hilger Crystals", "country": "UK", "specialty": "Custom CsI"},
+    {"name": "Carestream", "country": "USA", "specialty": "DR panels with CsI"}
+  ],
+  "columnar_csi": {
+    "description": "Vapor-deposited needle-like structure",
+    "advantages": [
+      "Light channeling improves spatial resolution",
+      "Reduced light spread",
+      "Excellent for high-resolution X-ray imaging"
+    ],
+    "typical_thickness_um": "150-600",
+    "needle_diameter_um": "5-10"
+  }
+}

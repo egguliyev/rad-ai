@@ -1,0 +1,184 @@
+{
+  "id": "perovskite",
+  "name": "Perovskite Radiation Detectors",
+  "formula": "ABX₃ structure",
+  "category": "semiconductor",
+  "description": "Emerging class of materials with exceptional optoelectronic properties for radiation detection",
+  "common_types": {
+    "CsPbBr3": {
+      "name": "Cesium Lead Bromide",
+      "formula": "CsPbBr₃",
+      "type": "All-inorganic perovskite",
+      "bandgap_eV": 2.25,
+      "density_g_cm3": 4.83,
+      "atomic_numbers": "Cs=55, Pb=82, Br=35",
+      "resistivity_ohm_cm": "1e9-1e11",
+      "mu_tau_cm2_V": "1e-3 to 1e-2",
+      "status": "Most studied for radiation detection",
+      "advantages": [
+        "Better thermal stability than organic-inorganic",
+        "High Z for good stopping power",
+        "Large single crystals achievable",
+        "Good energy resolution demonstrated"
+      ]
+    },
+    "MAPbI3": {
+      "name": "Methylammonium Lead Iodide",
+      "formula": "CH₃NH₃PbI₃ (MAPbI₃)",
+      "type": "Organic-inorganic hybrid",
+      "bandgap_eV": 1.55,
+      "density_g_cm3": 4.16,
+      "atomic_numbers": "Pb=82, I=53",
+      "resistivity_ohm_cm": "1e7-1e9",
+      "status": "Popular for solar cells, studied for X-ray",
+      "advantages": [
+        "Solution processable",
+        "High absorption coefficient",
+        "Tunable bandgap"
+      ],
+      "disadvantages": [
+        "Moisture sensitive",
+        "Ion migration issues",
+        "Thermal instability"
+      ]
+    },
+    "MAPbBr3": {
+      "name": "Methylammonium Lead Bromide", 
+      "formula": "CH₃NH₃PbBr₃",
+      "type": "Organic-inorganic hybrid",
+      "bandgap_eV": 2.3,
+      "density_g_cm3": 3.83,
+      "status": "Good for visible-blind X-ray detection",
+      "advantages": [
+        "Wider bandgap - lower dark current",
+        "Better stability than MAPbI3"
+      ]
+    },
+    "FAPbI3": {
+      "name": "Formamidinium Lead Iodide",
+      "formula": "HC(NH₂)₂PbI₃",
+      "type": "Organic-inorganic hybrid",
+      "bandgap_eV": 1.48,
+      "status": "Improved thermal stability over MAPbI3"
+    },
+    "Cs2AgBiBr6": {
+      "name": "Cesium Silver Bismuth Bromide",
+      "formula": "Cs₂AgBiBr₆",
+      "type": "Lead-free double perovskite",
+      "bandgap_eV": 2.19,
+      "density_g_cm3": 4.65,
+      "status": "Lead-free alternative under development",
+      "advantages": [
+        "Non-toxic (no lead)",
+        "Good stability",
+        "High atomic numbers (Bi=83, Ag=47, Cs=55)"
+      ],
+      "disadvantages": [
+        "Indirect bandgap",
+        "Lower charge transport than lead perovskites"
+      ]
+    }
+  },
+  "general_properties": {
+    "effective_Z": "50-70 depending on composition",
+    "pair_creation_energy_eV": "5-7",
+    "defect_tolerance": "High - maintains performance despite defects",
+    "processing": "Solution or melt growth possible"
+  },
+  "advantages": [
+    "High atomic numbers (Pb=82, Bi=83, I=53) - excellent stopping power",
+    "Low-cost precursors and processing",
+    "Solution processable - potential for large area",
+    "Room temperature fabrication possible",
+    "High resistivity achievable (>10⁹ Ω·cm)",
+    "Good charge carrier mobility-lifetime products",
+    "Tunable bandgap through composition",
+    "Defect tolerant - less sensitive to impurities",
+    "Potential for flexible detectors"
+  ],
+  "disadvantages": [
+    "Stability concerns (moisture, heat, light, oxygen)",
+    "Ion migration under electric field - polarization",
+    "Lead toxicity in most high-performance compositions",
+    "Long-term reliability not yet proven",
+    "Hysteresis in electrical response",
+    "Encapsulation required",
+    "Not yet commercially available for radiation detection"
+  ],
+  "applications": {
+    "current_research": [
+      "X-ray imaging detectors",
+      "Gamma-ray spectroscopy",
+      "Direct-conversion flat panels",
+      "Dosimetry",
+      "Security screening"
+    ],
+    "future_potential": [
+      "Low-cost medical X-ray",
+      "Large-area CT detectors",
+      "Flexible radiation sensors",
+      "Wearable dosimeters"
+    ]
+  },
+  "performance_achievements": {
+    "sensitivity_uC_per_Gy_cm2": "Up to 80,000 (MAPbBr3)",
+    "detection_limit_nGy_s": "<10",
+    "energy_resolution_percent": "6-12% at 662 keV demonstrated",
+    "spatial_resolution_lp_mm": ">10 achieved in imaging"
+  },
+  "crystal_growth": {
+    "solution_methods": [
+      "Inverse Temperature Crystallization (ITC)",
+      "Antisolvent Vapor-assisted Crystallization (AVC)",
+      "Slow evaporation"
+    ],
+    "melt_methods": [
+      "Bridgman (for all-inorganic CsPbBr3)"
+    ],
+    "thin_films": [
+      "Spin coating",
+      "Spray coating",
+      "Inkjet printing",
+      "Vacuum deposition"
+    ],
+    "typical_crystal_sizes": "Up to several cm for single crystals"
+  },
+  "comparison_to_established": {
+    "vs_CZT": {
+      "advantages": "Lower cost, easier processing, larger area potential",
+      "disadvantages": "Less mature, stability issues, lower mu-tau"
+    },
+    "vs_Silicon": {
+      "advantages": "Much higher Z, better X-ray stopping",
+      "disadvantages": "Less stable, less mature technology"
+    },
+    "vs_a-Se": {
+      "advantages": "Higher sensitivity, better charge transport",
+      "disadvantages": "Less proven, stability concerns"
+    }
+  },
+  "research_groups": [
+    {"institution": "Northwestern University", "country": "USA", "focus": "Single crystal growth"},
+    {"institution": "EPFL", "country": "Switzerland", "focus": "Device physics"},
+    {"institution": "Los Alamos National Lab", "country": "USA", "focus": "Gamma detection"},
+    {"institution": "University of North Carolina", "country": "USA", "focus": "X-ray imaging"},
+    {"institution": "Chinese Academy of Sciences", "country": "China", "focus": "Large crystals"}
+  ],
+  "commercialization_status": {
+    "technology_readiness_level": "TRL 4-5 (Laboratory validation)",
+    "timeline_to_market": "3-7 years estimated",
+    "challenges": [
+      "Long-term stability demonstration",
+      "Regulatory approval (lead content)",
+      "Manufacturing scalability",
+      "Competition with established CZT/CdTe"
+    ]
+  },
+  "recent_developments_2024_2025": [
+    "Demonstrated >10,000 hour stability with encapsulation",
+    "Achieved energy resolution comparable to CZT",
+    "Large-area (>100 cm²) detector prototypes",
+    "Lead-free alternatives showing improved performance",
+    "Integration with CMOS readout electronics"
+  ]
+}

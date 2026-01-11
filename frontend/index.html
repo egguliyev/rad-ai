@@ -4,541 +4,66 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Rad AI - Radiation Detection Consultant</title>
-    
-    <!-- PWA Meta Tags -->
-    <meta name="description" content="AI Consultant for Radiation Detection Technology - Materials, Crystal Growth, Applications">
+    <meta name="description" content="AI Consultant for Radiation Detection Technology">
     <meta name="theme-color" content="#3b82f6">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Rad AI">
-    
-    <!-- Manifest -->
     <link rel="manifest" href="manifest.json">
-    
-    <!-- Icons -->
-    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-96.png">
+    <link rel="icon" type="image/png" href="icons/icon-96.png">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
-    
-    <!-- Splash screens for iOS -->
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            color: #e2e8f0;
-            min-height: 100vh;
-            min-height: -webkit-fill-available;
-        }
-        
-        html {
-            height: -webkit-fill-available;
-        }
-        
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 15px;
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-            height: -webkit-fill-available;
-        }
-        
-        /* Header */
-        header {
-            text-align: center;
-            padding: 15px 0;
-            border-bottom: 1px solid #334155;
-            margin-bottom: 12px;
-        }
-        
-        .logo {
-            font-size: 2.2em;
-            margin-bottom: 5px;
-        }
-        
-        h1 {
-            color: #60a5fa;
-            font-size: 1.8em;
-            margin-bottom: 3px;
-            font-weight: 700;
-        }
-        
-        .subtitle {
-            color: #94a3b8;
-            font-size: 0.95em;
-        }
-        
-        /* Controls Row */
-        .top-controls {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 12px;
-            margin: 8px 0 12px;
-            flex-wrap: wrap;
-        }
-        
-        .status-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 5px 12px;
-            background: #166534;
-            border-radius: 20px;
-            font-size: 0.8em;
-            color: #86efac;
-        }
-        
-        .status-badge.offline {
-            background: #991b1b;
-            color: #fca5a5;
-        }
-        
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            background: #22c55e;
-            border-radius: 50%;
-            animation: pulse 2s infinite;
-        }
-        
-        .status-badge.offline .status-dot {
-            background: #ef4444;
-        }
-        
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
-        }
-        
-        .control-group {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        
-        .control-group label {
-            color: #94a3b8;
-            font-size: 0.85em;
-        }
-        
-        select {
-            padding: 6px 10px;
-            background: #1e293b;
-            border: 1px solid #475569;
-            border-radius: 8px;
-            color: #e2e8f0;
-            font-size: 0.9em;
-            cursor: pointer;
-        }
-        
-        select:focus {
-            outline: none;
-            border-color: #60a5fa;
-        }
-        
-        /* Voice Toggle */
-        .voice-toggle {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 5px 12px;
-            background: #334155;
-            border-radius: 20px;
-            cursor: pointer;
-            transition: all 0.2s;
-            border: 1px solid #475569;
-            font-size: 0.85em;
-        }
-        
-        .voice-toggle:hover {
-            background: #475569;
-        }
-        
-        .voice-toggle.active {
-            background: #1d4ed8;
-            border-color: #3b82f6;
-        }
-        
-        /* Install Button */
-        .install-btn {
-            display: none;
-            align-items: center;
-            gap: 6px;
-            padding: 5px 12px;
-            background: #059669;
-            border: none;
-            border-radius: 20px;
-            color: white;
-            cursor: pointer;
-            font-size: 0.85em;
-            transition: all 0.2s;
-        }
-        
-        .install-btn:hover {
-            background: #047857;
-        }
-        
-        .install-btn.show {
-            display: inline-flex;
-        }
-        
-        /* Chat Container */
-        .chat-container {
-            flex: 1;
-            background: #1e293b;
-            border-radius: 12px;
-            padding: 15px;
-            overflow-y: auto;
-            margin-bottom: 12px;
-            border: 1px solid #334155;
-            -webkit-overflow-scrolling: touch;
-        }
-        
-        .message {
-            margin-bottom: 15px;
-            animation: fadeIn 0.3s ease;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .message.user {
-            display: flex;
-            justify-content: flex-end;
-        }
-        
-        .message-bubble {
-            max-width: 85%;
-            padding: 12px 16px;
-            border-radius: 16px;
-            line-height: 1.5;
-            font-size: 0.95em;
-        }
-        
-        .message.user .message-bubble {
-            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-            color: white;
-            border-bottom-right-radius: 4px;
-        }
-        
-        .message.assistant .message-bubble {
-            background: #334155;
-            color: #e2e8f0;
-            border-bottom-left-radius: 4px;
-        }
-        
-        .message-header {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 5px;
-            font-size: 0.75em;
-            color: #94a3b8;
-        }
-        
-        .message.user .message-header {
-            justify-content: flex-end;
-            color: rgba(255,255,255,0.8);
-        }
-        
-        .avatar {
-            width: 24px;
-            height: 24px;
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.8em;
-        }
-        
-        .message.assistant .avatar {
-            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-        }
-        
-        .message.user .avatar {
-            background: rgba(255,255,255,0.2);
-        }
-        
-        /* Content Styling */
-        .message-content h1, .message-content h2, .message-content h3 {
-            color: #60a5fa;
-            margin: 10px 0 6px;
-        }
-        
-        .message-content h1 { font-size: 1.2em; }
-        .message-content h2 { font-size: 1.05em; }
-        .message-content h3 { font-size: 1em; }
-        
-        .message-content p { margin-bottom: 8px; }
-        
-        .message-content ul, .message-content ol {
-            margin: 8px 0 8px 18px;
-        }
-        
-        .message-content li { margin-bottom: 4px; }
-        
-        .message-content code {
-            background: #1e293b;
-            padding: 2px 5px;
-            border-radius: 4px;
-            font-family: 'SF Mono', Consolas, monospace;
-            font-size: 0.85em;
-        }
-        
-        .message-content table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 10px 0;
-            font-size: 0.85em;
-        }
-        
-        .message-content th, .message-content td {
-            padding: 6px 8px;
-            border: 1px solid #475569;
-            text-align: left;
-        }
-        
-        .message-content th {
-            background: #1e293b;
-            color: #60a5fa;
-            font-weight: 600;
-        }
-        
-        .message-content strong { color: #f59e0b; }
-        
-        .sources {
-            margin-top: 8px;
-            padding-top: 8px;
-            border-top: 1px solid #475569;
-            font-size: 0.75em;
-            color: #64748b;
-        }
-        
-        /* Input Area */
-        .input-area {
-            display: flex;
-            gap: 8px;
-            align-items: flex-end;
-        }
-        
-        #userInput {
-            flex: 1;
-            padding: 12px 15px;
-            background: #1e293b;
-            border: 2px solid #475569;
-            border-radius: 12px;
-            color: #e2e8f0;
-            font-size: 1em;
-            font-family: inherit;
-            resize: none;
-            min-height: 48px;
-            max-height: 100px;
-        }
-        
-        #userInput:focus {
-            outline: none;
-            border-color: #60a5fa;
-        }
-        
-        #userInput::placeholder { color: #64748b; }
-        
-        .input-buttons {
-            display: flex;
-            gap: 6px;
-        }
-        
-        .btn {
-            padding: 12px 14px;
-            border: none;
-            border-radius: 12px;
-            font-size: 1.1em;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        #sendBtn {
-            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-            color: white;
-            padding: 12px 20px;
-            font-weight: 600;
-            gap: 6px;
-        }
-        
-        #sendBtn:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
-        }
-        
-        #sendBtn:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-            transform: none;
-        }
-        
-        #voiceBtn {
-            background: #334155;
-            color: #94a3b8;
-            border: 2px solid #475569;
-            min-width: 48px;
-        }
-        
-        #voiceBtn:hover {
-            background: #475569;
-            color: #e2e8f0;
-        }
-        
-        #voiceBtn.recording {
-            background: #dc2626;
-            border-color: #ef4444;
-            color: white;
-            animation: pulse-recording 1s infinite;
-        }
-        
-        @keyframes pulse-recording {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
-            50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
-        }
-        
-        /* Quick Questions */
-        .quick-questions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 10px;
-            justify-content: center;
-        }
-        
-        .quick-btn {
-            padding: 6px 12px;
-            background: #334155;
-            border: 1px solid #475569;
-            border-radius: 16px;
-            color: #94a3b8;
-            font-size: 0.8em;
-            cursor: pointer;
-            transition: all 0.2s;
-            white-space: nowrap;
-        }
-        
-        .quick-btn:hover {
-            background: #475569;
-            border-color: #60a5fa;
-            color: #e2e8f0;
-        }
-        
-        /* Loading */
-        .loading {
-            display: flex;
-            gap: 5px;
-            padding: 8px 0;
-        }
-        
-        .loading-dot {
-            width: 8px;
-            height: 8px;
-            background: #60a5fa;
-            border-radius: 50%;
-            animation: bounce 1.4s infinite;
-        }
-        
-        .loading-dot:nth-child(2) { animation-delay: 0.2s; }
-        .loading-dot:nth-child(3) { animation-delay: 0.4s; }
-        
-        @keyframes bounce {
-            0%, 60%, 100% { transform: translateY(0); }
-            30% { transform: translateY(-8px); }
-        }
-        
-        /* Voice Overlay */
-        .voice-overlay {
-            display: none;
-            position: fixed;
-            bottom: 120px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #1e293b;
-            border: 2px solid #3b82f6;
-            border-radius: 16px;
-            padding: 16px 24px;
-            text-align: center;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-            z-index: 100;
-        }
-        
-        .voice-overlay.active {
-            display: block;
-            animation: fadeIn 0.2s ease;
-        }
-        
-        .voice-overlay .icon { font-size: 1.8em; margin-bottom: 8px; }
-        .voice-overlay .text { color: #94a3b8; font-size: 0.9em; }
-        .voice-overlay .transcript { color: #e2e8f0; font-size: 1em; margin-top: 8px; min-height: 20px; }
-        
-        /* Speaking indicator */
-        .speaking-indicator {
-            display: none;
-            align-items: center;
-            gap: 5px;
-            color: #22c55e;
-            font-size: 0.8em;
-            margin-left: 8px;
-        }
-        
-        .speaking-indicator.active { display: inline-flex; }
-        
-        .speaking-indicator .waves { display: flex; gap: 2px; }
-        
-        .speaking-indicator .wave {
-            width: 3px;
-            height: 10px;
-            background: #22c55e;
-            border-radius: 2px;
-            animation: wave 0.5s infinite ease-in-out;
-        }
-        
-        .speaking-indicator .wave:nth-child(2) { animation-delay: 0.1s; }
-        .speaking-indicator .wave:nth-child(3) { animation-delay: 0.2s; }
-        
-        @keyframes wave {
-            0%, 100% { transform: scaleY(0.5); }
-            50% { transform: scaleY(1); }
-        }
-        
-        /* Mobile optimizations */
-        @media (max-width: 600px) {
-            .container { padding: 10px; }
-            h1 { font-size: 1.5em; }
-            .logo { font-size: 2em; }
-            .message-bubble { max-width: 90%; }
-            .quick-questions { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 5px; }
-            .quick-btn { flex-shrink: 0; }
-            #sendBtn span { display: none; }
-            #sendBtn { padding: 12px 14px; }
-            .top-controls { gap: 8px; }
-        }
-        
-        /* Safe area for notched phones */
-        @supports (padding: max(0px)) {
-            .container {
-                padding-left: max(15px, env(safe-area-inset-left));
-                padding-right: max(15px, env(safe-area-inset-right));
-                padding-bottom: max(15px, env(safe-area-inset-bottom));
-            }
-        }
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:linear-gradient(135deg,#0f172a,#1e293b);color:#e2e8f0;min-height:100vh}
+        .container{max-width:900px;margin:0 auto;padding:15px;display:flex;flex-direction:column;height:100vh}
+        header{text-align:center;padding:15px 0;border-bottom:1px solid #334155;margin-bottom:12px}
+        .logo{font-size:2.2em;margin-bottom:5px}
+        h1{color:#60a5fa;font-size:1.8em;margin-bottom:3px}
+        .subtitle{color:#94a3b8;font-size:0.95em}
+        .top-controls{display:flex;justify-content:center;align-items:center;gap:12px;margin:8px 0 12px;flex-wrap:wrap}
+        .status-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;background:#166534;border-radius:20px;font-size:0.8em;color:#86efac}
+        .status-badge.offline{background:#991b1b;color:#fca5a5}
+        .status-dot{width:8px;height:8px;background:#22c55e;border-radius:50%;animation:pulse 2s infinite}
+        @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+        select{padding:6px 10px;background:#1e293b;border:1px solid #475569;border-radius:8px;color:#e2e8f0;font-size:0.9em}
+        .voice-toggle{display:flex;align-items:center;gap:6px;padding:5px 12px;background:#334155;border-radius:20px;cursor:pointer;border:1px solid #475569;font-size:0.85em}
+        .voice-toggle.active{background:#1d4ed8;border-color:#3b82f6}
+        .chat-container{flex:1;background:#1e293b;border-radius:12px;padding:15px;overflow-y:auto;margin-bottom:12px;border:1px solid #334155}
+        .message{margin-bottom:15px;animation:fadeIn 0.3s ease}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+        .message.user{display:flex;justify-content:flex-end}
+        .message-bubble{max-width:85%;padding:12px 16px;border-radius:16px;line-height:1.5;font-size:0.95em}
+        .message.user .message-bubble{background:linear-gradient(135deg,#3b82f6,#2563eb);color:white;border-bottom-right-radius:4px}
+        .message.assistant .message-bubble{background:#334155;color:#e2e8f0;border-bottom-left-radius:4px}
+        .message-header{display:flex;align-items:center;gap:6px;margin-bottom:5px;font-size:0.75em;color:#94a3b8}
+        .avatar{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:0.8em}
+        .message.assistant .avatar{background:linear-gradient(135deg,#f59e0b,#d97706)}
+        .message-content h1,.message-content h2,.message-content h3{color:#60a5fa;margin:10px 0 6px}
+        .message-content strong{color:#f59e0b}
+        .message-content code{background:#1e293b;padding:2px 5px;border-radius:4px;font-size:0.85em}
+        .message-content table{width:100%;border-collapse:collapse;margin:10px 0;font-size:0.85em}
+        .message-content th,.message-content td{padding:6px 8px;border:1px solid #475569;text-align:left}
+        .message-content th{background:#1e293b;color:#60a5fa}
+        .message-content ul{margin:8px 0 8px 18px}
+        .sources{margin-top:8px;padding-top:8px;border-top:1px solid #475569;font-size:0.75em;color:#64748b}
+        .input-area{display:flex;gap:8px;align-items:flex-end}
+        #userInput{flex:1;padding:12px 15px;background:#1e293b;border:2px solid #475569;border-radius:12px;color:#e2e8f0;font-size:1em;resize:none;min-height:48px;max-height:100px}
+        #userInput:focus{outline:none;border-color:#60a5fa}
+        .btn{padding:12px 14px;border:none;border-radius:12px;font-size:1.1em;cursor:pointer;display:flex;align-items:center;justify-content:center}
+        #sendBtn{background:linear-gradient(135deg,#3b82f6,#2563eb);color:white;padding:12px 20px;font-weight:600}
+        #sendBtn:disabled{opacity:0.6;cursor:not-allowed}
+        #voiceBtn{background:#334155;color:#94a3b8;border:2px solid #475569;min-width:48px}
+        #voiceBtn.recording{background:#dc2626;border-color:#ef4444;color:white}
+        .quick-questions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;justify-content:center}
+        .quick-btn{padding:6px 12px;background:#334155;border:1px solid #475569;border-radius:16px;color:#94a3b8;font-size:0.8em;cursor:pointer}
+        .quick-btn:hover{background:#475569;border-color:#60a5fa;color:#e2e8f0}
+        .loading{display:flex;gap:5px;padding:8px 0}
+        .loading-dot{width:8px;height:8px;background:#60a5fa;border-radius:50%;animation:bounce 1.4s infinite}
+        .loading-dot:nth-child(2){animation-delay:0.2s}
+        .loading-dot:nth-child(3){animation-delay:0.4s}
+        @keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-8px)}}
+        .voice-overlay{display:none;position:fixed;bottom:120px;left:50%;transform:translateX(-50%);background:#1e293b;border:2px solid #3b82f6;border-radius:16px;padding:16px 24px;text-align:center;z-index:100}
+        .voice-overlay.active{display:block}
+        @media(max-width:600px){.container{padding:10px}h1{font-size:1.5em}#sendBtn span{display:none}}
     </style>
 </head>
 <body>
@@ -548,315 +73,102 @@
             <h1>Rad AI</h1>
             <p class="subtitle">Radiation Detection Consultant</p>
         </header>
-        
         <div class="top-controls">
-            <div class="status-badge" id="statusBadge">
-                <span class="status-dot"></span>
-                <span id="statusText">Connecting...</span>
-            </div>
-            
-            <div class="control-group">
-                <label for="userType">I am:</label>
-                <select id="userType">
-                    <option value="engineer">🔧 Engineer</option>
-                    <option value="scientist">🔬 Scientist</option>
-                    <option value="executive">💼 Executive</option>
-                    <option value="marketing">📊 Marketing</option>
-                </select>
-            </div>
-            
-            <div class="voice-toggle" id="voiceToggle" onclick="toggleVoiceResponse()">
-                <span>🔊</span>
-                <span>Voice</span>
-            </div>
-            
-            <button class="install-btn" id="installBtn" onclick="installApp()">
-                <span>📲</span>
-                <span>Install App</span>
-            </button>
+            <div class="status-badge" id="statusBadge"><span class="status-dot"></span><span id="statusText">Connecting...</span></div>
+            <select id="userType">
+                <option value="engineer">🔧 Engineer</option>
+                <option value="scientist">🔬 Scientist</option>
+                <option value="executive">💼 Executive</option>
+            </select>
+            <div class="voice-toggle" id="voiceToggle" onclick="toggleVoice()">🔊 Voice</div>
         </div>
-        
         <div class="chat-container" id="chatContainer">
             <div class="message assistant">
-                <div class="message-header">
-                    <span class="avatar">☢️</span>
-                    <span>Rad AI</span>
-                </div>
+                <div class="message-header"><span class="avatar">☢️</span><span>Rad AI</span></div>
                 <div class="message-bubble">
                     <div class="message-content">
-                        <p>Hello! I'm <strong>Rad AI</strong>, your expert consultant for radiation detection.</p>
-                        <p>I know about <strong>17+ materials</strong> including CZT, perovskites, scintillators, and more!</p>
-                        <p>🎤 Tap the mic to talk, or type below.</p>
+                        <p>Hello! I'm <strong>Rad AI</strong>, your radiation detection expert.</p>
+                        <p>Ask me about CZT, scintillators, perovskites, crystal growth, and more! 🎤 Tap mic to talk.</p>
                     </div>
                 </div>
             </div>
         </div>
-        
         <div class="input-area">
-            <textarea id="userInput" placeholder="Ask about materials, detectors, applications..." rows="1"></textarea>
-            <div class="input-buttons">
-                <button class="btn" id="voiceBtn" onclick="toggleVoiceInput()" title="Voice Input">🎤</button>
-                <button class="btn" id="sendBtn" onclick="sendMessage()"><span>Send</span> ➤</button>
-            </div>
+            <textarea id="userInput" placeholder="Ask about detectors, materials..." rows="1"></textarea>
+            <button class="btn" id="voiceBtn" onclick="toggleRec()">🎤</button>
+            <button class="btn" id="sendBtn" onclick="send()"><span>Send </span>➤</button>
         </div>
-        
         <div class="quick-questions">
-            <button class="quick-btn" onclick="askQuestion('Best material for CT?')">🏥 CT</button>
-            <button class="quick-btn" onclick="askQuestion('CZT vs CdTe comparison')">⚖️ Compare</button>
-            <button class="quick-btn" onclick="askQuestion('Fastest scintillator?')">⚡ Fast</button>
-            <button class="quick-btn" onclick="askQuestion('Neutron detection?')">🔬 Neutrons</button>
-            <button class="quick-btn" onclick="askQuestion('Perovskite detectors?')">🆕 Perovskite</button>
-            <button class="quick-btn" onclick="askQuestion('Market size?')">📈 Market</button>
+            <button class="quick-btn" onclick="ask('Best CT detector material?')">🏥 CT</button>
+            <button class="quick-btn" onclick="ask('CZT vs CdTe?')">⚖️ Compare</button>
+            <button class="quick-btn" onclick="ask('Fastest scintillator?')">⚡ Fast</button>
+            <button class="quick-btn" onclick="ask('Perovskite detectors?')">🆕 Perovskite</button>
+            <button class="quick-btn" onclick="ask('Market size?')">📈 Market</button>
         </div>
-        
-        <div class="voice-overlay" id="voiceOverlay">
-            <div class="icon">🎤</div>
-            <div class="text">Listening...</div>
-            <div class="transcript" id="voiceTranscript"></div>
-        </div>
+        <div class="voice-overlay" id="voiceOverlay"><div style="font-size:1.8em">🎤</div><div style="color:#94a3b8">Listening...</div><div id="transcript" style="color:#e2e8f0;margin-top:8px"></div></div>
     </div>
-    
     <script>
-        const API_URL = 'http://localhost:8000';
-        let conversationHistory = [];
-        let voiceResponseEnabled = false;
-        let recognition = null;
-        let synthesis = window.speechSynthesis;
-        let isRecording = false;
-        let deferredPrompt = null;
+        // Auto-detect API URL (works for local AND production)
+        const API_URL = window.location.origin;
         
-        // Register Service Worker
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/sw.js')
-                    .then((reg) => console.log('SW registered:', reg.scope))
-                    .catch((err) => console.log('SW registration failed:', err));
-            });
-        }
+        let history = [], voiceOn = false, rec = null, isRec = false;
         
-        // PWA Install Handler
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-            document.getElementById('installBtn').classList.add('show');
-        });
+        if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(()=>{});
         
-        function installApp() {
-            if (!deferredPrompt) return;
-            deferredPrompt.prompt();
-            deferredPrompt.userChoice.then((choice) => {
-                if (choice.outcome === 'accepted') {
-                    console.log('App installed');
-                }
-                deferredPrompt = null;
-                document.getElementById('installBtn').classList.remove('show');
-            });
-        }
-        
-        // Check if running as installed PWA
-        if (window.matchMedia('(display-mode: standalone)').matches) {
-            console.log('Running as installed PWA');
-        }
-        
-        // Speech Recognition
-        function initSpeechRecognition() {
-            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
-                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-                recognition = new SpeechRecognition();
-                recognition.continuous = false;
-                recognition.interimResults = true;
-                recognition.lang = 'en-US';
-                
-                recognition.onstart = () => {
-                    isRecording = true;
-                    document.getElementById('voiceBtn').classList.add('recording');
-                    document.getElementById('voiceOverlay').classList.add('active');
-                    document.getElementById('voiceTranscript').textContent = '';
-                };
-                
-                recognition.onresult = (event) => {
-                    let transcript = '';
-                    for (let i = event.resultIndex; i < event.results.length; i++) {
-                        transcript += event.results[i][0].transcript;
-                    }
-                    document.getElementById('voiceTranscript').textContent = transcript;
-                    if (event.results[event.results.length - 1].isFinal) {
-                        document.getElementById('userInput').value = transcript;
-                    }
-                };
-                
-                recognition.onend = () => {
-                    isRecording = false;
-                    document.getElementById('voiceBtn').classList.remove('recording');
-                    document.getElementById('voiceOverlay').classList.remove('active');
-                    const input = document.getElementById('userInput').value.trim();
-                    if (input) sendMessage();
-                };
-                
-                recognition.onerror = (event) => {
-                    console.error('Speech error:', event.error);
-                    isRecording = false;
-                    document.getElementById('voiceBtn').classList.remove('recording');
-                    document.getElementById('voiceOverlay').classList.remove('active');
-                    if (event.error === 'not-allowed') {
-                        alert('Please allow microphone access to use voice input.');
-                    }
-                };
-                return true;
-            }
-            return false;
-        }
-        
-        function toggleVoiceInput() {
-            if (!recognition && !initSpeechRecognition()) {
-                alert('Voice input not supported in this browser.');
-                return;
-            }
-            if (isRecording) recognition.stop();
-            else recognition.start();
-        }
-        
-        function toggleVoiceResponse() {
-            voiceResponseEnabled = !voiceResponseEnabled;
-            document.getElementById('voiceToggle').classList.toggle('active', voiceResponseEnabled);
-            if (voiceResponseEnabled) {
-                const u = new SpeechSynthesisUtterance('Voice on');
-                u.rate = 1.1;
-                synthesis.speak(u);
-            } else {
-                synthesis.cancel();
-            }
-        }
-        
-        function speak(text) {
-            if (!voiceResponseEnabled) return;
-            synthesis.cancel();
-            const clean = text.replace(/#{1,3}\s/g, '').replace(/\*\*(.*?)\*\*/g, '$1').replace(/\|.*\|/g, '').replace(/`.*?`/g, '').replace(/-{3,}/g, '').replace(/\n+/g, '. ').substring(0, 800);
-            const u = new SpeechSynthesisUtterance(clean);
-            u.rate = 1.0;
-            synthesis.speak(u);
-        }
-        
-        async function checkConnection() {
+        async function checkHealth() {
             try {
-                const response = await fetch(`${API_URL}/api/health`);
-                const data = await response.json();
-                const badge = document.getElementById('statusBadge');
-                const text = document.getElementById('statusText');
-                if (data.status === 'healthy') {
-                    badge.classList.remove('offline');
-                    text.textContent = `Online • ${data.components.materials_count} materials`;
-                } else throw new Error();
-            } catch {
-                const badge = document.getElementById('statusBadge');
-                const text = document.getElementById('statusText');
-                badge.classList.add('offline');
-                text.textContent = 'Offline';
-            }
+                const r = await fetch(`${API_URL}/api/health`);
+                const d = await r.json();
+                document.getElementById('statusBadge').classList.toggle('offline', d.status !== 'healthy');
+                document.getElementById('statusText').textContent = d.status === 'healthy' ? `Online • ${d.components.materials_count} materials` : 'Offline';
+            } catch { document.getElementById('statusBadge').classList.add('offline'); document.getElementById('statusText').textContent = 'Offline'; }
         }
         
-        async function sendMessage() {
-            const input = document.getElementById('userInput');
-            const message = input.value.trim();
-            if (!message) return;
-            
-            const userType = document.getElementById('userType').value;
-            addMessage(message, 'user');
-            input.value = '';
-            input.style.height = 'auto';
-            document.getElementById('sendBtn').disabled = true;
-            showLoading();
-            
+        async function send() {
+            const input = document.getElementById('userInput'), msg = input.value.trim();
+            if (!msg) return;
+            addMsg(msg, 'user'); input.value = ''; document.getElementById('sendBtn').disabled = true; showLoad();
             try {
-                const response = await fetch(`${API_URL}/api/chat`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ message, conversation_history: conversationHistory, user_type: userType })
-                });
-                if (!response.ok) throw new Error();
-                const data = await response.json();
-                conversationHistory.push({ role: 'user', content: message });
-                conversationHistory.push({ role: 'assistant', content: data.response });
-                if (conversationHistory.length > 20) conversationHistory = conversationHistory.slice(-20);
-                hideLoading();
-                addMessage(data.response, 'assistant', data.sources);
-                speak(data.response);
-            } catch {
-                hideLoading();
-                addMessage('Connection error. Please check if the server is running.', 'assistant');
-            }
+                const r = await fetch(`${API_URL}/api/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: msg, conversation_history: history, user_type: document.getElementById('userType').value }) });
+                const d = await r.json();
+                history.push({ role: 'user', content: msg }, { role: 'assistant', content: d.response });
+                if (history.length > 20) history = history.slice(-20);
+                hideLoad(); addMsg(d.response, 'assistant', d.sources);
+                if (voiceOn) speak(d.response);
+            } catch { hideLoad(); addMsg('Connection error. Please try again.', 'assistant'); }
             document.getElementById('sendBtn').disabled = false;
         }
         
-        function askQuestion(q) {
-            document.getElementById('userInput').value = q;
-            sendMessage();
+        function ask(q) { document.getElementById('userInput').value = q; send(); }
+        
+        function addMsg(c, role, src = []) {
+            const div = document.createElement('div'); div.className = `message ${role}`;
+            const fmt = c.replace(/^### (.*$)/gm,'<h3>$1</h3>').replace(/^## (.*$)/gm,'<h2>$1</h2>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/`(.*?)`/g,'<code>$1</code>').replace(/^- (.*$)/gm,'<li>$1</li>').replace(/\n/g,'<br>');
+            const srcHtml = src.length ? `<div class="sources">📚 ${src.join(', ')}</div>` : '';
+            div.innerHTML = `<div class="message-header"><span class="avatar">${role==='assistant'?'☢️':'👤'}</span><span>${role==='assistant'?'Rad AI':'You'}</span></div><div class="message-bubble"><div class="message-content">${fmt}</div>${srcHtml}</div>`;
+            document.getElementById('chatContainer').appendChild(div);
+            document.getElementById('chatContainer').scrollTop = 99999;
         }
         
-        function addMessage(content, role, sources = []) {
-            const container = document.getElementById('chatContainer');
-            const div = document.createElement('div');
-            div.className = `message ${role}`;
-            const formatted = formatMarkdown(content);
-            const sourcesHtml = sources.length ? `<div class="sources">📚 ${sources.join(', ')}</div>` : '';
-            const avatar = role === 'assistant' ? '☢️' : '👤';
-            const name = role === 'assistant' ? 'Rad AI' : 'You';
-            div.innerHTML = `
-                <div class="message-header"><span class="avatar">${avatar}</span><span>${name}</span></div>
-                <div class="message-bubble"><div class="message-content">${formatted}</div>${sourcesHtml}</div>
-            `;
-            container.appendChild(div);
-            container.scrollTop = container.scrollHeight;
-        }
+        function showLoad() { const d = document.createElement('div'); d.id = 'loading'; d.className = 'message assistant'; d.innerHTML = '<div class="message-header"><span class="avatar">☢️</span><span>Rad AI</span></div><div class="message-bubble"><div class="loading"><div class="loading-dot"></div><div class="loading-dot"></div><div class="loading-dot"></div></div></div>'; document.getElementById('chatContainer').appendChild(d); }
+        function hideLoad() { const l = document.getElementById('loading'); if (l) l.remove(); }
         
-        function formatMarkdown(text) {
-            return text
-                .replace(/^### (.*$)/gm, '<h3>$1</h3>')
-                .replace(/^## (.*$)/gm, '<h2>$1</h2>')
-                .replace(/^# (.*$)/gm, '<h1>$1</h1>')
-                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-                .replace(/\*(.*?)\*/g, '<em>$1</em>')
-                .replace(/`(.*?)`/g, '<code>$1</code>')
-                .replace(/\|(.+)\|/g, (m) => m.includes('---') ? '' : `<tr>${m.split('|').filter(c=>c.trim()).map(c=>`<td>${c.trim()}</td>`).join('')}</tr>`)
-                .replace(/(<tr>.*<\/tr>)/gs, '<table>$1</table>')
-                .replace(/<\/table>\s*<table>/g, '')
-                .replace(/^- (.*$)/gm, '<li>$1</li>')
-                .replace(/(<li>.*<\/li>)/gs, '<ul>$1</ul>')
-                .replace(/<\/ul>\s*<ul>/g, '')
-                .replace(/\n\n/g, '</p><p>')
-                .replace(/\n/g, '<br>');
-        }
+        function toggleVoice() { voiceOn = !voiceOn; document.getElementById('voiceToggle').classList.toggle('active', voiceOn); if (voiceOn) speak('Voice on'); }
+        function speak(t) { if (!voiceOn) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t.replace(/[#*`|]/g,'').substring(0,500)); speechSynthesis.speak(u); }
         
-        function showLoading() {
-            const container = document.getElementById('chatContainer');
-            const div = document.createElement('div');
-            div.id = 'loadingIndicator';
-            div.className = 'message assistant';
-            div.innerHTML = `<div class="message-header"><span class="avatar">☢️</span><span>Rad AI</span></div><div class="message-bubble"><div class="loading"><div class="loading-dot"></div><div class="loading-dot"></div><div class="loading-dot"></div></div></div>`;
-            container.appendChild(div);
-            container.scrollTop = container.scrollHeight;
-        }
-        
-        function hideLoading() {
-            const l = document.getElementById('loadingIndicator');
-            if (l) l.remove();
-        }
-        
-        document.getElementById('userInput').addEventListener('input', function() {
-            this.style.height = 'auto';
-            this.style.height = Math.min(this.scrollHeight, 100) + 'px';
-        });
-        
-        document.getElementById('userInput').addEventListener('keydown', function(e) {
-            if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                sendMessage();
+        function toggleRec() {
+            if (!rec && ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+                const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+                rec = new SR(); rec.continuous = false; rec.interimResults = true;
+                rec.onstart = () => { isRec = true; document.getElementById('voiceBtn').classList.add('recording'); document.getElementById('voiceOverlay').classList.add('active'); };
+                rec.onresult = (e) => { let t = ''; for (let i = e.resultIndex; i < e.results.length; i++) t += e.results[i][0].transcript; document.getElementById('transcript').textContent = t; if (e.results[e.results.length-1].isFinal) document.getElementById('userInput').value = t; };
+                rec.onend = () => { isRec = false; document.getElementById('voiceBtn').classList.remove('recording'); document.getElementById('voiceOverlay').classList.remove('active'); if (document.getElementById('userInput').value.trim()) send(); };
             }
-        });
+            if (rec) { if (isRec) rec.stop(); else rec.start(); }
+        }
         
-        checkConnection();
-        initSpeechRecognition();
-        setInterval(checkConnection, 30000);
+        document.getElementById('userInput').onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } };
+        checkHealth(); setInterval(checkHealth, 30000);
     </script>
 </body>
 </html>
